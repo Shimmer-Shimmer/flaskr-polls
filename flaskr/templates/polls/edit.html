@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block header %}
+  <h1>{% block title %}Опрос к «{{ post['title'] }}»{% endblock %}</h1>
+{% endblock %}
+
+{% block content %}
+  {% set saved = poll['options'] | map(attribute='text') | list if poll else [] %}
+  {% set values = request.form.getlist('option') or saved %}
+  {% if locked %}
+    <p class="poll-locked">Опрос уже получил голосов: {{ poll['total'] }}. Изменять вопрос и варианты нельзя.</p>
+  {% endif %}
+  <form method="post">
+    <label for="question">Вопрос</label>
+    <input name="question" id="question" maxlength="200"
+           value="{{ request.form['question'] or (poll['question'] if poll else '') }}"
+           {{ 'disabled' if locked }}>
+    {% for i in range(4) %}
+      <label for="option{{ i }}">Вариант {{ i + 1 }}{{ ' (необязательно)' if i >= 2 }}</label>
+      <input name="option" id="option{{ i }}" maxlength="100"
+             value="{{ values[i] if i < values | length else '' }}"
+             {{ 'disabled' if locked }}>
+    {% endfor %}
+    {% if not locked %}
+      <input type="submit" value="Сохранить опрос">
+    {% endif %}
+  </form>
+  {% if poll and not locked %}
+    <hr>
+    <form action="{{ url_for('polls.delete', post_id=post['id']) }}" method="post">
+      <input class="danger" type="submit" value="Удалить опрос" onclick="return confirm('Удалить опрос?');">
+    </form>
+  {% endif %}
+  <p><a href="{{ url_for('blog.detail', id=post['id']) }}">Вернуться к публикации</a></p>
+{% endblock %}

@@ -35,9 +35,11 @@ def create_app(test_config=None):
     # apply the blueprints to the app
     from . import auth
     from . import blog
+    from . import poll_views
 
     app.register_blueprint(auth.bp)
     app.register_blueprint(blog.bp)
+    app.register_blueprint(poll_views.bp)
 
     # make url_for('index') == url_for('blog.index')
     # in another app, you might define a separate main index here with

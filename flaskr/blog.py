@@ -7,6 +7,7 @@ from flask import request
 from flask import url_for
 from werkzeug.exceptions import abort
 
+from . import polls
 from .auth import login_required
 from .db import get_db
 
@@ -18,11 +19,26 @@ def index():
     """Show all the posts, most recent first."""
     db = get_db()
     posts = db.execute(
-        "SELECT p.id, title, body, created, author_id, username"
+        "SELECT p.id, title, body, p.created, author_id, username,"
+        " pl.id AS poll_id"
         " FROM post p JOIN user u ON p.author_id = u.id"
-        " ORDER BY created DESC"
+        " LEFT JOIN poll pl ON pl.post_id = p.id"
+        " ORDER BY p.created DESC"
     ).fetchall()
     return render_template("blog/index.html", posts=posts)
+
+
+@bp.route("/<int:id>")
+def detail(id):
+    """Show a single post with its poll (variant 22)."""
+    post = get_post(id, check_author=False)
+    poll = polls.get_poll(id)
+    user_vote = None
+    if poll is not None and g.user is not None:
+        user_vote = polls.get_user_vote(poll["id"], g.user["id"])
+    return render_template(
+        "blog/detail.html", post=post, poll=poll, user_vote=user_vote
+    )
 
 
 def get_post(id, check_author=True):
@@ -120,6 +136,8 @@ def delete(id):
     """
     get_post(id)
     db = get_db()
+    # the poll, its options and votes are removed together with the post
+    polls.delete_poll(id, force=True)
     db.execute("DELETE FROM post WHERE id = ?", (id,))
     db.commit()
     return redirect(url_for("blog.index"))

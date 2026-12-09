@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block header %}
+  <h1>{% block title %}{{ post['title'] }}{% endblock %}</h1>
+  {% if g.user['id'] == post['author_id'] %}
+    <a class="action" href="{{ url_for('blog.update', id=post['id']) }}">Edit</a>
+  {% endif %}
+{% endblock %}
+
+{% block content %}
+  <article class="post">
+    <div class="about">by {{ post['username'] }} on {{ post['created'].strftime('%Y-%m-%d') }}</div>
+    <p class="body">{{ post['body'] }}</p>
+  </article>
+
+  {% if poll %}
+    <section class="poll">
+      <h2>{{ poll['question'] }}</h2>
+      {% if user_vote is not none %}
+        <ul class="poll-results">
+          {% for option in poll['options'] %}
+            <li class="{{ 'chosen' if option['id'] == user_vote }}">
+              <span class="poll-text">{{ option['text'] }}</span>
+              <span class="poll-count">{{ option['votes'] }} ({{ option['percent'] }}%)</span>
+              <span class="poll-bar"><span style="width: {{ option['percent'] }}%"></span></span>
+            </li>
+          {% endfor %}
+        </ul>
+        <p class="poll-total">Всего голосов: {{ poll['total'] }}. Ваш ответ отмечен.</p>
+      {% elif g.user %}
+        <form method="post" action="{{ url_for('polls.vote', post_id=post['id']) }}" class="poll-form">
+          {% for option in poll['options'] %}
+            <label class="poll-option">
+              <input type="radio" name="option_id" value="{{ option['id'] }}" required>
+              {{ option['text'] }}
+            </label>
+          {% endfor %}
+          <input type="submit" value="Проголосовать">
+        </form>
+      {% else %}
+        <ul class="poll-preview">
+          {% for option in poll['options'] %}
+            <li>{{ option['text'] }}</li>
+          {% endfor %}
+        </ul>
+        <p class="poll-total"><a href="{{ url_for('auth.login') }}">Войдите</a>, чтобы проголосовать.</p>
+      {% endif %}
+    </section>
+  {% endif %}
+
+  {% if g.user['id'] == post['author_id'] %}
+    <p><a href="{{ url_for('polls.edit', post_id=post['id']) }}">{{ 'Настроить опрос' if poll else 'Прикрепить опрос' }}</a></p>
+  {% endif %}
+{% endblock %}

@@ -6,3 +6,12 @@ VALUES
 INSERT INTO post (title, body, author_id, created)
 VALUES
   ('test title', 'test' || x'0a' || 'body', 1, '2018-01-01 00:00:00');
+
+-- variant 22: a poll on post 1 without votes
+INSERT INTO poll (post_id, question) VALUES (1, 'Which language?');
+
+INSERT INTO poll_option (poll_id, position, text)
+VALUES
+  (1, 1, 'Python'),
+  (1, 2, 'Java'),
+  (1, 3, 'C#');

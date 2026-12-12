@@ -1,0 +1,57 @@
+{
+  "valid": [
+    {
+      "name": "two-options",
+      "question": "Удобен ли новый редактор?",
+      "options": ["Да", "Нет", "", ""],
+      "expected_question": "Удобен ли новый редактор?",
+      "expected_options": ["Да", "Нет"]
+    },
+    {
+      "name": "four-options-with-spaces",
+      "question": "  Какой язык изучать?  ",
+      "options": [" Python ", "Java", "C#", "  Go"],
+      "expected_question": "Какой язык изучать?",
+      "expected_options": ["Python", "Java", "C#", "Go"]
+    },
+    {
+      "name": "gap-between-options",
+      "question": "Время встречи",
+      "options": ["10:00", "", "14:00", ""],
+      "expected_question": "Время встречи",
+      "expected_options": ["10:00", "14:00"]
+    }
+  ],
+  "invalid": [
+    {
+      "name": "empty-question",
+      "question": "   ",
+      "options": ["Да", "Нет"],
+      "message": "Введите текст вопроса."
+    },
+    {
+      "name": "one-option",
+      "question": "Вопрос",
+      "options": ["Да", "", "  ", ""],
+      "message": "не менее двух"
+    },
+    {
+      "name": "five-options",
+      "question": "Вопрос",
+      "options": ["1", "2", "3", "4", "5"],
+      "message": "не более четырёх"
+    },
+    {
+      "name": "duplicate-case-insensitive",
+      "question": "Вопрос",
+      "options": ["Python", "python "],
+      "message": "указан дважды"
+    },
+    {
+      "name": "long-question",
+      "question": "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ",
+      "options": ["Да", "Нет"],
+      "message": "не должен быть длиннее 200"
+    }
+  ]
+}

@@ -164,7 +164,11 @@ def test_poll_locked_after_first_vote(client, auth, app):
     response = client.post(
         "/1/poll", data={"question": "Which language?", "option": ["Python", "Go"]}
     )
-    assert "изменять вопрос и варианты нельзя" in response.get_data(as_text=True)
+    page = response.get_data(as_text=True)
+    assert "изменять вопрос и варианты нельзя" in page
+    # отклонённое значение не подставляется в заблокированную форму
+    assert 'value="Go"' not in page
+    assert 'value="Java"' in page
     with app.app_context():
         assert [o["text"] for o in polls.get_poll(1)["options"]] == [
             "Python",

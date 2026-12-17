@@ -11,6 +11,7 @@ from flask import url_for
 from . import polls
 from .auth import login_required
 from .blog import get_post
+from .db import get_db
 
 bp = Blueprint("polls", __name__)
 
@@ -50,7 +51,7 @@ def delete(post_id):
         return redirect(url_for("polls.edit", post_id=post_id))
 
     if removed:
-        polls.get_db().commit()
+        get_db().commit()
         flash("Опрос удалён.")
     return redirect(url_for("blog.detail", id=post_id))
 

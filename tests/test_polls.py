@@ -78,7 +78,10 @@ def test_create_poll(client, auth, app):
     client.post("/create", data={"title": "second", "body": ""})
     response = client.post(
         "/2/poll",
-        data={"question": " Лучший день? ", "option": ["Суббота", " Воскресенье ", "", ""]},
+        data={
+            "question": " Лучший день? ",
+            "option": ["Суббота", " Воскресенье ", "", ""],
+        },
     )
     assert response.headers["Location"] == "/2"
     with app.app_context():
@@ -133,7 +136,8 @@ def test_vote_with_foreign_option(client, auth, app):
         db.execute("INSERT INTO post (title, body, author_id) VALUES ('p2', '', 2)")
         db.execute("INSERT INTO poll (post_id, question) VALUES (2, 'Q2')")
         db.execute(
-            "INSERT INTO poll_option (poll_id, position, text) VALUES (2, 1, 'A'), (2, 2, 'B')"
+            "INSERT INTO poll_option (poll_id, position, text)"
+            " VALUES (2, 1, 'A'), (2, 2, 'B')"
         )
         db.commit()
     auth.login("other", "other")

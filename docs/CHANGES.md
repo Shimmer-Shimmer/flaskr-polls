@@ -8,7 +8,7 @@
 | `flaskr/poll_views.py` | Blueprint `polls`: `GET/POST /<post_id>/poll`, `POST /<post_id>/poll/delete`, `POST /<post_id>/vote`. |
 | `flaskr/templates/blog/detail.html` | Страница публикации с формой голосования или результатами. |
 | `flaskr/templates/polls/edit.html` | Форма вопроса и четырёх вариантов для автора. |
-| `tests/test_polls.py` | 32 теста модуля (модульные и интеграционные). |
+| `tests/test_polls.py` | 34 теста модуля (модульные и интеграционные). |
 | `test-data/poll_cases.json` | Корректные, граничные и ошибочные наборы данных. |
 
 ## Изменённые компоненты исходного приложения

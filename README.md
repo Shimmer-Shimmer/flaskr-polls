@@ -45,7 +45,7 @@ flask --app flaskr run --debug
 ## Проверка
 
 ```bash
-pytest                     # 56 тестов: 24 исходных + 32 теста модуля опросов
+pytest                     # 58 тестов: 24 исходных + 34 теста модуля опросов
 pytest --cov=flaskr        # покрытие (нужен pytest-cov)
 flake8 --max-line-length 88 flaskr tests
 ```

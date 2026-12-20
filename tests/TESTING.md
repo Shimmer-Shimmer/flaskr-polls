@@ -4,8 +4,8 @@
 
 ```bash
 pip install -e ".[test]" pytest-cov
-pytest -v                      # все 56 тестов
-pytest -v tests/test_polls.py  # только модуль опросов (32 теста)
+pytest -v                      # все 58 тестов
+pytest -v tests/test_polls.py  # только модуль опросов (34 теста)
 pytest --cov=flaskr            # покрытие
 ```
 
@@ -31,9 +31,11 @@ Java (id 2), C# (id 3) без голосов. Наборы для проверк
 | П10 | Чужой option_id / без варианта / без опроса | Сообщение / сообщение / 404 | test_vote_with_foreign_option и др. |
 | П11 | Изменение вариантов после голоса | Отказ, в форме сохранённые значения | test_poll_locked_after_first_vote |
 | П12 | Удаление публикации с опросом | Строк в poll, poll_option, poll_vote нет | test_delete_post_removes_poll |
+| П13 | Изменение опроса до первого голоса | Вопрос и варианты заменены, id опроса прежний | test_edit_poll_before_votes |
+| П14 | Повторное удаление уже удалённого опроса | Переход на /1 без ошибки | test_delete_missing_poll |
 
-## Результаты (ревизия 157d7838, 17.12.2026)
+## Результаты (20.12.2026)
 
-`pytest`: 56 passed (24 исходных + 32 модуля опросов), 0 failed.
-Покрытие (`pytest --cov=flaskr`): polls.py 96 %, poll_views.py 98 %, всего 99 %.
+`pytest`: 58 passed (24 исходных + 34 модуля опросов), 0 failed.
+Покрытие (`pytest --cov=flaskr`): polls.py 100 %, poll_views.py 100 %, всего 100 %.
 `flake8 --max-line-length 88 flaskr tests`: замечаний нет.

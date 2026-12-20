@@ -90,6 +90,30 @@ def test_create_poll(client, auth, app):
         assert [o["text"] for o in poll["options"]] == ["Суббота", "Воскресенье"]
 
 
+def test_edit_poll_before_votes(client, auth, app):
+    auth.login()
+    response = client.post(
+        "/1/poll", data={"question": "Which IDE?", "option": ["VS Code", "PyCharm"]}
+    )
+    assert response.headers["Location"] == "/1"
+    with app.app_context():
+        poll = polls.get_poll(1)
+        assert poll["id"] == 1
+        assert poll["question"] == "Which IDE?"
+        assert [o["text"] for o in poll["options"]] == ["VS Code", "PyCharm"]
+        count = get_db().execute("SELECT COUNT(*) FROM poll_option").fetchone()[0]
+        assert count == 2
+
+
+def test_delete_missing_poll(client, auth, app):
+    auth.login()
+    client.post("/1/poll/delete")
+    response = client.post("/1/poll/delete")
+    assert response.headers["Location"] == "/1"
+    with app.app_context():
+        assert polls.delete_poll(1) is False
+
+
 def test_edit_poll_validation(client, auth):
     auth.login()
     response = client.post("/1/poll", data={"question": "Q", "option": ["один"]})
